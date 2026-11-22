@@ -200,9 +200,9 @@ const MOCK_DB_HANDLER = ()=>{
     const searchGameRoomByID = (gameRoomID)=>{
         // DB에서 현재 게임룸 정보 가져오기
         const updated_DB = JSON.parse(storage.getItem("DB"));      
-        const gameRoomsMade = updated_DB.gameRoomIDsMade;
+        const gameRoomMade = updated_DB.gameRoomIDsMade[gameRoomID];
 
-        return structuredClone(updated_DB.gameRoomIDsMade);
+        return structuredClone(gameRoomMade);
         // 일단 현재 스키마에서 gameRoom json 하나의 용량은 570KB이다.
         
     };

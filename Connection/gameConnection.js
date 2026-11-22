@@ -18,6 +18,7 @@ const connectGlobalMode = ()=>{
     let SELECTION_EVENT_TARGET = null;
     let MODAL_EVENT_TARGET = null;
     let MOCK_WEB_EVENT_TARGET = null;
+    let MOCK_SERVER_EVENT_TARGET = null;
 
     /**큐 진입 후 initiateGame 시에 클라이언트에 게임 데이터 세팅 */
     const setGameRoomData = (gameRoomData)=>{
@@ -108,6 +109,8 @@ const connectGlobalMode = ()=>{
         // storage.setItem("status",JSON.stringify(PRISONER_DATA.PRISONER_GAME_STATUS));
 
     };
+
+
     /**
      * point에 매치된 상대 데이터를 storage에서 가져와 리턴
      * @params {string} action이 일어난 pointID
@@ -249,6 +252,30 @@ const connectGlobalMode = ()=>{
         return {ultimatum,ultToRender}
 
     }; 
+
+    /**client Storage에 저장된 정보를 JSON 형태로 리턴 */
+    const getUserInfoFromClientStorage = ()=>{
+        
+        const clientDB = JSON.parse(storage.getItem("mockPrisonerData"));
+
+        return clientDB
+
+    };
+
+    /** 게임룸 검증 완료 이후, 게임 시작 준비 됐다고 서버에 알림.*/
+    const sendReady = ()=>{
+        const clientDB = getUserInfoFromClientStorage(); 
+        const readyPrisoner = {
+            "prisonerID":clientDB.prisonerID,
+            "GAME_ROOM_ID":clientDB.GAME_ROOM_ID,
+            "connection":clientDB.gameServerConnection
+
+        }
+        MOCK_SERVER_EVENT_TARGET.dispatchEvent("prisonerReady",{
+            detail:readyPrisoner
+        })
+
+    };
     const init = (eventTarget)=>{
 
         // 지금은 localStorage를 쓰지만 모바일이든 PC버전이든 스토리지를 수정해야 한다.
@@ -259,6 +286,9 @@ const connectGlobalMode = ()=>{
         SELECTION_EVENT_TARGET = eventTarget.selectionEventTarget;
         MODAL_EVENT_TARGET = eventTarget.modalEventTarget;
         MOCK_WEB_EVENT_TARGET = eventTarget.mockWebEventTarget;
+        
+        MOCK_SERVER_EVENT_TARGET = eventTarget.mockServerEventTarget;
+        
         ACTION_VALIDATOR = ["Y","N","K"];
         POINT_VALIDATOR = ["G_point_1","G_point_2","G_point_3","G_point_4","G_point_5","G_userPoint"];
 
@@ -294,7 +324,9 @@ const connectGlobalMode = ()=>{
 
     return{
         init,
+        getUserInfoFromClientStorage,
         setGameRoomData,
+        sendReady,
         handleFix,
         setPrisonerStorage,
         sendTing,

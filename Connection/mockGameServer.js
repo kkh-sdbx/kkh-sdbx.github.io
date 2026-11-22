@@ -1,6 +1,8 @@
 
 import G_EVENT_TARGETS from "../Tools/gameEventTargets.js";
 import DB_HANDLER from "./mockDB.js";
+
+import GAME_ENGINE from"./mockGameEngine.js";
 console.log("mock game server");
 
 const GAMES_TO_RUN = {};
@@ -776,36 +778,99 @@ class handleGameRoomStatus{
         console.log("gameServerHandler initiated!");
 
     };
+    // ## 버튼 매칭 시작. 매칭맵(30개) 만들어두고 용량 확인
     /**
      * @param {string} 매치메이킹 완료된 게임룸 아이디
-     * 게임룸 아이디를 받아서 DB에서 해당 게임룸정보를 게임서버의 해시맵에 저장하고 게임서버 IP를 리턴한다. 
+     * 게임룸 아이디를 받아서 DB에서 해당 게임룸정보를 게임서버의 해시맵에 저장하고 게임서버 IP를 리턴한다.
+     * matchMaking에서, DB 저장 시 호출함. 
      * */
     setStartedGameOnGameServer(gameRoomID){
         console.log("run!");
 
-        // 기존에 존재하는 게임룸일 경우 에러, 없을 경우 GAMES_TO_RUN에 저장.
-        GAMES_TO_RUN[gameRoomID] ? console.error("existing gameRoom set at gameServer: ",gameRoomID): GAMES_TO_RUN[gameRoomID] = DB_HANDLER.searchGameRoomByID(gameRoomID);
+        
+        if(GAMES_TO_RUN[gameRoomID]){ // 기존에 존재하는 게임룸일 경우 에러,
+           console.error("existing gameRoom set at gameServer: ",gameRoomID);
+           return 
+        }else{ // 기존 게임룸에 없을 경우 GAMES_TO_RUN에 저장.
+            GAMES_TO_RUN[gameRoomID] = DB_HANDLER.searchGameRoomByID(gameRoomID);
 
-        // gameServer IP를 리턴, 클라이언트에 보내주면 된다.
-        let randomPort = Math.floor(Math.random()*10000);
-        while(true){
-            if(PORTS_OCCUPIED[randomPort]){
-                randomPort = Math.floor(Math.random()*10000);
-            }else{
-                break;
+            // GAMES_TO_RUN[gameRoomID]의 state 지정.
+            GAMES_TO_RUN[gameRoomID].status = "running";
+            
+            GAMES_TO_RUN[gameRoomID].phase = "beforeMatching";
+
+            // gameServer IP를 리턴, 클라이언트에 보내주면 된다.
+            let randomPort = Math.floor(Math.random()*10000);
+            while(true){
+                if(PORTS_OCCUPIED[randomPort]){
+                    randomPort = Math.floor(Math.random()*10000);
+                }else{
+                    PORTS_OCCUPIED[`111.1.1.1:${randomPort}`] = true;
+                    break;
+                };
+                
             };
-             
+            
+            const GAME_SERVER_IP_AND_PORT = `111.1.1.1:${randomPort}`;
+            GAMES_TO_RUN[gameRoomID].connectionPoint = GAME_SERVER_IP_AND_PORT;
+
+            return GAME_SERVER_IP_AND_PORT
+
         };
         
-        const GAME_SERVER_IP_AND_PORT = `111.1.1.1:${randomPort}`;
-        GAMES_TO_RUN[gameRoomID].connectionPoint = GAME_SERVER_IP_AND_PORT;
-
-        return GAME_SERVER_IP_AND_PORT
-
     };
 };
 
 const GAME_SERVER_CONNECTION = new handleGameRoomStatus();
+
+/** 클라이언트가 보낸 gameRoomEnter요청 auth*/
+MOCK_SERVER_EVENT_TARGET.addEventListener("gameRoomEnterAuthReq",(e)=>{
+    console.log("mockGameServer listens gameRoom Enter Auth: ", e.detail);
+    // GAME_ROOM_ID, connection
+    console.log("GAMES_TO_RUN: ",GAMES_TO_RUN,"PORTS_OCCUPIED: ",PORTS_OCCUPIED);
+    // 존재하는 게임룸ID가 있고, 할당된 포트가 있고, 요청이 온 게임룸ID와 게임룸에 할당된 포트가 일치할 시
+    let checkPrisonerIsIn = false;
+    checkPrisonerIsIn = GAMES_TO_RUN[e.detail.GAME_ROOM_ID].prisoners.includes(e.detail.prisonerID); 
+
+    if( 
+        checkPrisonerIsIn &&
+        GAMES_TO_RUN[e.detail.GAME_ROOM_ID] && 
+        PORTS_OCCUPIED[e.detail.connection] && 
+        GAMES_TO_RUN[e.detail.GAME_ROOM_ID].connectionPoint === e.detail.connection
+      ){
+            // gameRoomAuth completed - send Info to gameHandler.js
+            MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("gameRoomEnterAuthRes",{
+                detail: GAMES_TO_RUN[e.detail.GAME_ROOM_ID] // ## 전체를 줄지 일부만 떼어 줄 지도 결정 필요
+            }));
+    }else{
+        console.error("wrong gameRoom auth request-GAME_ROOM_ID: ",e.detail.GAME_ROOM_ID,"connection: ",e.detail.connection);
+        /*
+            MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("gameRoomEnterAuthRes",{
+                detail: ## 실패했을 때 오류 메시지 클라이언트에 전달 필요
+            }));
+        */
+        
+    };
+});
+
+
+// ## prisoner 6명이 모두 ready인지 확인하는 코드
+MOCK_SERVER_EVENT_TARGET.addEventListener("readyPrisoner",(e)=>{
+    /**
+     *         const readyPrisoner === e.detail === 
+     * {
+            "prisonerID":clientDB.prisonerID,
+            "GAME_ROOM_ID":clientDB.GAME_ROOM_ID,
+            "connection":clientDB.gameServerConnection
+
+        }
+     */
+
+    // ## standardTime 확정, button/ subButton 설정하고 매칭, 게임 진행....
+    // ## 6명이 모두 ready가 아닐 경우? 그냥 진행한다.
+    // ## mockGameEngine을 만들었어.
+    // ## entryPoint: console.log(GAME_ENGINE); 확인하기. 이후 => phase_validator 작성하고 GAME_ENGINE[`${currentPhase}_PHASE`].method(userRequest)... 식으로 진행한다.
+});
 
 export default GAME_SERVER_CONNECTION
 

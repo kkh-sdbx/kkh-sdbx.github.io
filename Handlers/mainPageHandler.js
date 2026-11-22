@@ -32,10 +32,7 @@ const mainPageHandler = ()=>{
         const gameRoomToRender = gameRoomData;
         console.log("game Page initiation!: ", gameRoomToRender);
 
-        
-        //스트림은 뚫렸다. gameRoomData로 게임룸을 렌더링하는 걸 진행할 시간. 
-
-        // 게임페이지에 렌더링 이벤트로 데이터를 전달한다. - 이벤트를 굳이 쓸 필요가 있나?
+        // 게임페이지에 렌더링 이벤트로 데이터를 전달한다.
         START_GAME_EVENT_TARGET.dispatchEvent(new CustomEvent("initiateGame",{
             "detail":gameRoomToRender
         }))
@@ -98,8 +95,8 @@ const mainPageHandler = ()=>{
             }));
 
             // (큐 3) ## 1~2초마다 polling- 결과는 main.js에서 핸들링.
-
-            queueInterval = setInterval(MODEL.pollingForQueue,1000);
+            
+            queueInterval =setInterval(MODEL.pollingForQueue,1000); //=> 1초마다 pollingforQueue가 실행되지 않는데? queueInterval = setInterval(...) 로 하면 한 번만 가고 끝이다. =>initGamePage의 clearInterval이 작동돼서 그런듯.
                 
         });
     };

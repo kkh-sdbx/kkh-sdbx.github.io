@@ -31,6 +31,8 @@ const MODEL = GAME_CONNECTION;
 
 const START_GAME_EVENT_TARGET = OPERATION_EVENT_TARGETS.startGameEventTarget;
 
+const MOCK_SERVER_EVENT_TARGET = G_EVENT_TARGETS.mockServerEventTarget;
+
 const POINTS_EVENT_TARGET = G_EVENT_TARGETS.pointsEventTarget;
 const SELECTION_EVENT_TARGET = G_EVENT_TARGETS.selectionEventTarget;
 const MODAL_EVENT_TARGET = G_EVENT_TARGETS.modalEventTarget;
@@ -119,7 +121,19 @@ const createGAME = ()=>{
         START_GAME_EVENT_TARGET.addEventListener("initiateGame",(e)=>{
             console.log("gameHandler listens initiateGame Event: ",e.detail);
     
-            // ## !! 
+            // ## connection 정보 받아서, mockGameServer로 전달해야 한다.
+            // 0) 제대로 된 게임룸이 맞는지 체크
+            MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("gameRoomEnterAuthReq",{
+                detail:{
+                    "prisonerID":MODEL.getUserInfoFromClientStorage().prisonerID,
+                    "GAME_ROOM_ID":e.detail.GAME_ROOM_ID, 
+                    "connection":e.detail.connection
+                }
+            }))
+            
+        });
+
+        MOCK_SERVER_EVENT_TARGET.addEventListener("gameRoomEnterAuthRes",(e)=>{
             // 1)게임 페이지로 이동.
             PAGEROUTER.moveToPage("GAME");
             // ## !!  - pending 상태/로딩 상태를 의미하는 창이 하나 있으면 좋겠네. 일단 그건 나중에.
@@ -127,9 +141,9 @@ const createGAME = ()=>{
             VIEW.updateCoords();
             // 3) 받아온 게임룸 데이터를 로컬에 저장하고 그걸 렌더링
             VIEW.renderGameRoom(MODEL.setGameRoomData(e.detail));
-            
+            // 4) MODEL.sendReady() => 게임룸 검증 완료, 게임 시작 준비 됐다고 서버에 알림.
+            MODEL.sendReady()
         });
-
         // 창 크기 바뀔 때마다 resize 이벤트 받아서 크기 조정.
         window.addEventListener("resize",()=>{
             VIEW.updateCoords();

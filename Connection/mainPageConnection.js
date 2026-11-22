@@ -16,7 +16,8 @@ const mainPageConnection = ()=>{
     };
 
     const pollingForQueue = ()=> {
-        // ##http GET 요청이 정상적으로 되면,clearInterval(pollingForQueue) 하고 VIEW.renderGameRoom()시작하면 된다.
+        // ##http GET 요청이 정상적으로 되면,clea
+        // rInterval(pollingForQueue) 하고 VIEW.renderGameRoom()시작하면 된다.
         const prisonerData = JSON.parse(storage.getItem("mockPrisonerData"));
         console.log("requesting matchMaking result:, ", prisonerData.prisonerID);
         const requestingPrisonerID = prisonerData.prisonerID;
