@@ -798,8 +798,8 @@ class handleGameRoomStatus{
         };
         
         const GAME_SERVER_IP_AND_PORT = `111.1.1.1:${randomPort}`;
+        GAMES_TO_RUN[gameRoomID].connectionPoint = GAME_SERVER_IP_AND_PORT;
 
-        // ## entryPoint : GAMES_TO_RUN 내부 객체에도 각 게임룸이 어떤 포트에 할당되었는지 저장할 필요가 있다. GAMES_TO_RUN[gameRoomID]에 포트 할당하기. GAMES_TO_RUN[gameRoomID].port = GAME_SERVER_IP_AND_PORT
         return GAME_SERVER_IP_AND_PORT
 
     };

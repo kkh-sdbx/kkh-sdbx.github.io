@@ -66,6 +66,9 @@ window.addEventListener("DOMContentLoaded",()=>{
         if(e.detail){
          
             console.log("queuePollingRes listened at main.js:", e.detail);
+            
+        // ## GAMES_TO_RUN 내부 port 할당했다. 여기서 바로 initGamePage하는 게 아니라, 게임에 참여한 상태이고 mockGameServer로의 connection point가 확인되면 initGamePage -> mockGameServer.js 소통을 시작해야 한다.
+        // ## entryPoint : 일단 live Server에서 이 위의 68번줄 detail에 connection 정보가 들어있는지 확인할 것.
             MAINPAGE.initGamePage(e.detail.PRISONER_GAME_STATUS);
         }else{
             // ## mockWeb응답이 waiting일 경우
