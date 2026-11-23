@@ -1,29 +1,76 @@
 class matching_PHASE{
-    constructor(){
+    constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
     };
+
+    setButtonAndSubButton(prisonersInGame){
+
+    }
+
+    setMatch(){
+        // match Button
+
+        // if buttonMatch === subButton
+
+        // else ()=> matchSubButton
+    }
+
+
 
 };
 
 class selection_PHASE{
-    constructor(){
+    constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
     };
+
+    listenTing(){
+
+    }
+
+    validateSelection(){
+        //prisonerID, selection 받아와서 {B:Y,BM:Y,sB:,sBM:N}에 배치함
+    }
 
 };
 
 class showDown_PHASE{
-    constructor(){
+    constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
     };
+    showDown(){
+        // const resultTable {YY: ...}
+    }
+
+    decideDeadOrAlive(){ // hp 계산, 생사여부 
+
+    }
+
+    sendShowDownResult(){
+
+    }
+
+    decideTurnsTaken(){ // 정상일 경우 다음 턴으로 넘어감.
+
+    }
+
+
+
 
 };
 
 class endGame_PHASE{
-    constructor(){
+    constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
     };
 
+    finishGame(){ // 2명 남으면 게임 종료
+
+    }
+
+    updateGameResultOnDB(){ // DB에 NYKratio, credit, 전적 업데이트
+
+    }
 };
 
 const GAME_ENGINE = {
@@ -35,4 +82,4 @@ const GAME_ENGINE = {
 };
 
 
-export default structuredClone(GAME_ENGINE)
+export default GAME_ENGINE
