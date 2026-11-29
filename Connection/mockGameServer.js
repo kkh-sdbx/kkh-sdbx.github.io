@@ -11,7 +11,6 @@ const PORTS_OCCUPIED = {};
 // startSeason을, 버튼 눌렀을 때가 아니라 특정 시간일 때 해야 한다. 
 // ## mockServer에는 라운드 시작 시간 기반 cron으로 진행해야 한다. 여기서 cron을 건드릴 때가 온 듯
 
-
 // === 이 아래로는 신정원 시절 코드 ==== 
 const STANDARD_TIME = new Date();
 
@@ -867,8 +866,9 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("readyPrisoner",(e)=>{
      */
 
     // ## standardTime 확정, button/ subButton 설정하고 매칭, 게임 진행....
-    // ## 6명이 모두 ready가 아닐 경우? 그냥 진행한다.
+    // ## 6명이 모두 ready가 아닐 경우? 그냥 진행한다. 
     // ## mockGameEngine을 만들었어.
+
     // ## entryPoint: console.log(GAME_ENGINE); 확인하기. 이후 => phase_validator 작성하고 GAME_ENGINE[`${currentPhase}_PHASE`].method(userRequest)... 식으로 진행한다.
 });
 

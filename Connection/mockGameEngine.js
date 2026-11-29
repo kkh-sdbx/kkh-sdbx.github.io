@@ -38,22 +38,26 @@ class showDown_PHASE{
     constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
     };
+
     showDown(){
         // const resultTable {YY: ...}
-    }
+    };
 
     decideDeadOrAlive(){ // hp 계산, 생사여부 
 
-    }
+    };
 
     sendShowDownResult(){
 
-    }
+    };
 
     decideTurnsTaken(){ // 정상일 경우 다음 턴으로 넘어감.
 
-    }
+    };
 
+    checkRemainingPrisoners(){
+        // remainingPrisoners > 2 ? matching_PHASE.setButtonAndSubButton() : endGame_PHASE.finishGame();
+    };
 
 
 
