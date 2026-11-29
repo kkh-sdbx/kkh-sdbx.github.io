@@ -271,9 +271,9 @@ const connectGlobalMode = ()=>{
             "connection":clientDB.gameServerConnection
 
         }
-        MOCK_SERVER_EVENT_TARGET.dispatchEvent("prisonerReady",{
+        MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("prisonerReady",{
             detail:readyPrisoner
-        })
+        }));
 
     };
     const init = (eventTarget)=>{

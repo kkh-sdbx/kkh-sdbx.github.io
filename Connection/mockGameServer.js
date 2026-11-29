@@ -829,8 +829,14 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("gameRoomEnterAuthReq",(e)=>{
     console.log("GAMES_TO_RUN: ",GAMES_TO_RUN,"PORTS_OCCUPIED: ",PORTS_OCCUPIED);
     // 존재하는 게임룸ID가 있고, 할당된 포트가 있고, 요청이 온 게임룸ID와 게임룸에 할당된 포트가 일치할 시
     let checkPrisonerIsIn = false;
-    checkPrisonerIsIn = GAMES_TO_RUN[e.detail.GAME_ROOM_ID].prisoners.includes(e.detail.prisonerID); 
-
+    console.log("checkPrisonerIsIn: ", checkPrisonerIsIn);
+    GAMES_TO_RUN[e.detail.GAME_ROOM_ID].prisoners.forEach((party)=>{
+        if(party.leader === e.detail.prisonerID ){ // ## 확실히, 수정해야 하는 코드다.
+            
+        console.log("checkPrisonerIsIn: ", checkPrisonerIsIn,"party.leader: ",party.leader);
+            checkPrisonerIsIn = true;
+        };
+    });
     if( 
         checkPrisonerIsIn &&
         GAMES_TO_RUN[e.detail.GAME_ROOM_ID] && 
@@ -843,6 +849,13 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("gameRoomEnterAuthReq",(e)=>{
             }));
     }else{
         console.error("wrong gameRoom auth request-GAME_ROOM_ID: ",e.detail.GAME_ROOM_ID,"connection: ",e.detail.connection);
+        console.log(
+            "checkPrisonerIsIn: ",checkPrisonerIsIn,
+            "GAMES_TO_RUN[e.detail.GAME_ROOM_ID]: ",GAMES_TO_RUN[e.detail.GAME_ROOM_ID],
+            "PORTS_OCCUPIED[e.detail.connection]: ",PORTS_OCCUPIED[e.detail.connection],
+            "GAMES_TO_RUN[e.detail.GAME_ROOM_ID].connectionPoint: ",GAMES_TO_RUN[e.detail.GAME_ROOM_ID].connectionPoint,
+            "e.detail.connection: ",e.detail.connection
+        );
         /*
             MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("gameRoomEnterAuthRes",{
                 detail: ## 실패했을 때 오류 메시지 클라이언트에 전달 필요
@@ -854,7 +867,7 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("gameRoomEnterAuthReq",(e)=>{
 
 
 // ## prisoner 6명이 모두 ready인지 확인하는 코드
-MOCK_SERVER_EVENT_TARGET.addEventListener("readyPrisoner",(e)=>{
+MOCK_SERVER_EVENT_TARGET.addEventListener("prisonerReady",(e)=>{
     /**
      *         const readyPrisoner === e.detail === 
      * {
@@ -869,7 +882,9 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("readyPrisoner",(e)=>{
     // ## 6명이 모두 ready가 아닐 경우? 그냥 진행한다. 
     // ## mockGameEngine을 만들었어.
 
-    // ## entryPoint: console.log(GAME_ENGINE); 확인하기. 이후 => phase_validator 작성하고 GAME_ENGINE[`${currentPhase}_PHASE`].method(userRequest)... 식으로 진행한다.
+    // ## entryPoint:  phase_validator 작성.이후에는 GAME_ENGINE[`${currentPhase}_PHASE`].method(userRequest)... 식으로 진행한다.
+
+    console.log("## eP GAME_ENGINE: ", GAME_ENGINE);
 });
 
 export default GAME_SERVER_CONNECTION
