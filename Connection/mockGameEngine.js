@@ -4,6 +4,7 @@ class matching_PHASE{
     };
 
     setButtonAndSubButton(prisonersInGame){
+        // ## 버튼과 서브버튼을 정하려면, prisoner에 0~5번 번호를 붙여야 한다.
 
     }
 
@@ -78,10 +79,10 @@ class endGame_PHASE{
 };
 
 const GAME_ENGINE = {
-    matching_PHASE,
-    selection_PHASE,
-    showDown_PHASE,
-    endGame_PHASE
+    "matching":matching_PHASE,
+    "selection":selection_PHASE,
+    "showDown":showDown_PHASE,
+    "endGame":endGame_PHASE
 
 };
 
