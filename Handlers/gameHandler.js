@@ -160,6 +160,11 @@ const createGAME = ()=>{
             // 매치메이킹 돌리고, 다른 bot의 ting이 들리는지 확인해보기. => 확인함. 
         });
 
+        // 서버에서 보낸 setBoard 이벤트- 게임 시작을 알리는 이벤트다.
+        MOCK_SERVER_EVENT_TARGET.addEventListener("setBoard",(e)=>{
+            console.log("setBoard Event Listened!: ", e.detail);
+        });
+
 
  
     };

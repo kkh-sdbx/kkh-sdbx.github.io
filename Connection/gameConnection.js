@@ -38,7 +38,7 @@ const connectGlobalMode = ()=>{
 
         const gameRoomToRender = {
             "GAME_ROOM_ID":gameRoomData.GAME_ROOM_ID,
-            "gameServerConnection":gameRoomData.connection,
+            "gameServerConnection":gameRoomData.connectionPoint,
             "currentButton": gameRoomData.currentButton,
             "currentSubButton":gameRoomData.currentSubButton,
             "myCurrentMatch": null,
@@ -267,7 +267,7 @@ const connectGlobalMode = ()=>{
         const clientDB = getUserInfoFromClientStorage(); 
         const readyPrisoner = {
             "prisonerID":clientDB.prisonerID,
-            "GAME_ROOM_ID":clientDB.GAME_ROOM_ID,
+            "GAME_ROOM_ID":clientDB.currentGameRoom.GAME_ROOM_ID,
             "connection":clientDB.gameServerConnection
 
         }
