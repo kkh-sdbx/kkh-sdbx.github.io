@@ -20,6 +20,7 @@ class matching_PHASE{
 
 };
 
+
 class selection_PHASE{
     constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
 
@@ -34,6 +35,7 @@ class selection_PHASE{
     }
 
 };
+
 
 class showDown_PHASE{
     constructor(){// constructor에 게임룸 전체를 넣지는 말고, 필요한 정보만 넣으면 될 듯하다.
@@ -78,13 +80,31 @@ class endGame_PHASE{
     }
 };
 
+
+const MATCHING_PHASE = new matching_PHASE();
+const SELECTION_PHASE= new selection_PHASE();
+const SHOWDOWN_PHASE= new showDown_PHASE();
+const ENDGAME_PHASE= new endGame_PHASE();
+
+const PHASE_VALIDATOR = [
+    "MATCHING",
+    "SELECTION",
+    "SHOWDOWN",
+    "ENDGAME"
+];
+
 const GAME_ENGINE = {
-    "matching":matching_PHASE,
-    "selection":selection_PHASE,
-    "showDown":showDown_PHASE,
-    "endGame":endGame_PHASE
+    "MATCHING":MATCHING_PHASE,
+    "SELECTION":SELECTION_PHASE,
+    "SHOWDOWN":SHOWDOWN_PHASE,
+    "ENDGAME":ENDGAME_PHASE
+
+};
+
+const GAME_ENGINE_OUTER = (wholeGameRoom)=>{
+    
 
 };
 
 
-export default GAME_ENGINE
+export default GAME_ENGINE_OUTER
