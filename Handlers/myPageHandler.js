@@ -2,7 +2,7 @@ const myPage = ()=>{
 
 
     const init = (myPageData)=>{
-        console.log("myPage initiated!: ",myPageData);
+        // console.log("myPage initiated!: ",myPageData);
     };
 
     return{

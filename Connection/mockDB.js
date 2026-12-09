@@ -108,7 +108,7 @@ const MOCK_DB_HANDLER = ()=>{
 
 
     const seeDB = ()=>{
-        console.log("see DB: ",storage.getItem("DB"));
+        // console.log("see DB: ",storage.getItem("DB"));
     };
 
     const writeNewPrisoner = (newPrisonerID)=>{
@@ -191,7 +191,7 @@ const MOCK_DB_HANDLER = ()=>{
             /*
             //## 이런 판단 로직을 DB가 갖고 있는 게 맞나? 판단 로직은 mockLoadingConnection에서 짜야 하는 것 아닌가?
             */
-           console.log("newPrisonerInfo: ", newPrisonerInfo);
+           // console.log("newPrisonerInfo: ", newPrisonerInfo);
            return newPrisonerInfo
         };
         

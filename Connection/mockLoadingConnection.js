@@ -11,7 +11,7 @@ const LOADING_EVENT_TARGET = OPERATION_EVENT_TARGETS.loadingEventTarget;
  */
 LOADING_EVENT_TARGET.addEventListener("prisonerDataRequest",(e)=>{
     
-    console.log("prisonerDataRequest event listened at loadingController",e.detail);
+    // console.log("prisonerDataRequest event listened at loadingController",e.detail);
     // !! 이 부분은 사실 서버에서 보내와야 하는 부분이다.
 
     const clientData = e.detail;
@@ -31,7 +31,7 @@ LOADING_EVENT_TARGET.addEventListener("prisonerDataRequest",(e)=>{
  */
 LOADING_EVENT_TARGET.addEventListener("loadingDataRes",(e)=>{
     const renderInfo = e.detail;
-    console.log("rendering mainpageInfo from Server: ",renderInfo);
+    // console.log("rendering mainpageInfo from Server: ",renderInfo);
     
     LOADING_EVENT_TARGET.dispatchEvent(new CustomEvent("renderShopAndMainPage",{
         "isTrusted":true,

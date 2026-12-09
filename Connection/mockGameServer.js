@@ -5,6 +5,8 @@ import DB_HANDLER from "./mockDB.js";
 import GAME_ENGINE_OUTER from"./mockGameEngine.js";
 console.log("mock game server");
 
+//const GAME_ENGINE_OUTER = gameEngine();
+console.log(GAME_ENGINE_OUTER.calledOutSide);
 const GAMES_TO_RUN = new Map();
 const PORTS_OCCUPIED = {};
 const MOCK_SERVER_EVENT_TARGET = G_EVENT_TARGETS.mockServerEventTarget;
@@ -35,7 +37,7 @@ class handleGameRoomStatus{
             // GAMES_TO_RUN[gameRoomID]의 state 지정.
             GAMES_TO_RUN.get(gameRoomID).status = "running";
             
-            GAMES_TO_RUN.get(gameRoomID).phase = "beforeMatching";
+            GAMES_TO_RUN.get(gameRoomID).currentPhase = "beforeMatching";
 
             // gameServer IP를 리턴, 클라이언트에 보내주면 된다.
             let randomPort = Math.floor(Math.random()*10000);
@@ -134,14 +136,13 @@ MOCK_SERVER_EVENT_TARGET.addEventListener("prisonerReady",(e)=>{
      * gameServer는 첫 버튼/서브버튼 매칭해서 게임룸 데이터를 전달하고
      * prisonerReady 이벤트 이후의 일이니 GAME_ROOM_ID validation은 됐다고 가정한다.
      * 클라이언트는 받아서 '게임 시작!' 메시지를 렌더링한다.
-     * 
-     * 
-      */
+    */
     // ## 이벤트를 보내주긴 하는데, 클라이언트에 저장된 prisonerID에 맞춰서 보내줘야 함.
     // ## 그게 아니라, 클라이언트에서 게임룸과 prisonerID를 둘 다 받아야 한다.
 
     console.log("ready gameRoom One: ",GAMES_TO_RUN.get(e.detail.GAME_ROOM_ID));
-    const gameRoomMatched = GAME_ENGINE_OUTER(GAMES_TO_RUN.get(e.detail.GAME_ROOM_ID));
+    const gameRoomMatched = GAME_ENGINE_OUTER.calledOutSide(GAMES_TO_RUN.get(e.detail.GAME_ROOM_ID));
+    console.log("gameRoomMatched: ",gameRoomMatched);
     MOCK_SERVER_EVENT_TARGET.dispatchEvent(new CustomEvent("setBoard",{
         detail:gameRoomMatched
     }));

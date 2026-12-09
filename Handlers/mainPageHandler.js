@@ -30,7 +30,7 @@ const mainPageHandler = ()=>{
         VIEW.hideQueueModal();
         clearInterval(queueInterval);
         const gameRoomToRender = gameRoomData;
-        console.log("game Page initiation!: ", gameRoomToRender);
+        // console.log("game Page initiation!: ", gameRoomToRender);
 
         // 게임페이지에 렌더링 이벤트로 데이터를 전달한다.
         START_GAME_EVENT_TARGET.dispatchEvent(new CustomEvent("initiateGame",{
@@ -87,7 +87,7 @@ const mainPageHandler = ()=>{
             // ## 모달 형태 수정 필요
             // ## VIEW.renderWaitingModal();
 
-            console.log("this prisoner has entered the queue: ",prisonerInfo);
+            // console.log("this prisoner has entered the queue: ",prisonerInfo);
 
             // 큐에 들어간 prisoner 데이터 서버로 전달
             QUEUE_EVNET_TARGET.dispatchEvent(new CustomEvent("newPlayerEnteredQueue",{

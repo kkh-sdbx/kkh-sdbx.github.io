@@ -2,7 +2,7 @@ const shopPage = ()=>{
 
 
     const init = (shopData)=>{
-        console.log("shopPage initiated!: ",shopData);
+        // console.log("shopPage initiated!: ",shopData);
     };
 
     return{

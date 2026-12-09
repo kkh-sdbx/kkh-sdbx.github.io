@@ -54,10 +54,10 @@ const renderMainPage = ()=>{
     };
 
     const renderShop = ()=>{
-        console.log("renderShop");
+        // console.log("renderShop");
     };
     const renderMainPage = ()=>{
-        console.log("renderMainPage");
+        // console.log("renderMainPage");
     };
     const init = ()=>{
         // DOM 변수에 할당
@@ -101,11 +101,11 @@ const renderMainPage = ()=>{
         setModalMessage();
 
         acceptBtn.addEventListener("click",()=>{
-            console.log("acceptBtn clicked!");
+            // console.log("acceptBtn clicked!");
             startQueue();
         });
         ejectBtn.addEventListener("click",()=>{
-            console.log("ejectBtn clicked!");
+            // console.log("ejectBtn clicked!");
             queueModal.style.display = "none";
         });
         stopQueueBtn.addEventListener("click",()=>{

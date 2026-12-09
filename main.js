@@ -11,7 +11,7 @@ const QUEUE_EVNET_TARGET = OPERATION_EVENT_TARGETS.queueEventTarget;
 
 // ## DOMContent 실행 시
 window.addEventListener("DOMContentLoaded",()=>{
-    console.log("setting up runs!");
+    // console.log("setting up runs!");
     const storage = window.localStorage;
 
     // 디바이스에 저장된 데이터를 mock. => '앱을 처음 다운받을 때'와 '재접속 시'를 분리... => 일단 OAuth 기반 ID로 서버 DB 조회를 하도록 해야겠네. 디바이스 스토리지를 믿을 수는 없으니.
@@ -30,7 +30,7 @@ window.addEventListener("DOMContentLoaded",()=>{
     */
     LOADING_EVENT_TARGET.addEventListener("loadingFinished",(e)=>{
 
-        console.log("loading Finished: ",e.detail);
+        // console.log("loading Finished: ",e.detail);
 
         // shop && mainPage 렌더링할 데이터와 gameStatus는 받아 옴.
 
@@ -65,14 +65,14 @@ window.addEventListener("DOMContentLoaded",()=>{
     QUEUE_EVNET_TARGET.addEventListener("queuePollingRes",(e)=>{
         if(e.detail){
          
-            console.log("queuePollingRes listened at main.js:", e.detail);
+            // console.log("queuePollingRes listened at main.js:", e.detail);
             
         // ## GAMES_TO_RUN 내부 port 할당했다. 여기서 바로 initGamePage하는 게 아니라, 게임에 참여한 상태이고 mockGameServer로의 connection point가 확인되면 initGamePage -> mockGameServer.js 소통을 시작해야 한다.
         // ## 일단 live Server에서 이 위의 68번줄 detail에 connection 정보가 들어있는지 확인할 것. =>들어 있다. 하지만 어디에서 들어갔는지는 확인 추가로 필요함.
 
             if(!e.detail.PRISONER_GAME_STATUS.connection){
                 // ## connection이 올바른지 아닌지는 검증 또 필요함-아마도 서버에서. 
-                console.log("net yet! ");
+                // console.log("net yet! ");
                 return ;
             }else{
                 MAINPAGE.initGamePage(e.detail.PRISONER_GAME_STATUS);
@@ -111,7 +111,7 @@ window.addEventListener("DOMContentLoaded",()=>{
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
-        .then(reg => console.log('Service Worker 등록 성공:', reg.scope))
+        .then(reg => // console.log('Service Worker 등록 성공:', reg.scope))
         .catch(err => console.error('Service Worker 등록 실패:', err));
     });
 };

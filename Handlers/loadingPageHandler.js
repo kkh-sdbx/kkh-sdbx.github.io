@@ -14,10 +14,10 @@ const LOADINGPAGE = ()=> {
     
     const listenInitiation = (prisonerData)=>{
 
-        console.log("prisonerData: ",prisonerData);
+        // console.log("prisonerData: ",prisonerData);
 
         LOADING_EVENT_TARGET.addEventListener("initiation",(e)=>{
-            console.log("initiation event listened at loadingController",e.detail,"isOK",e.detail.isOK);
+            // console.log("initiation event listened at loadingController",e.detail,"isOK",e.detail.isOK);
 
             if(e.detail.isOK){
                 LOADING_EVENT_TARGET.dispatchEvent(new CustomEvent("prisonerDataRequest",{
@@ -41,7 +41,7 @@ const LOADINGPAGE = ()=> {
     const listenMainPageRenderData = ()=>{
         LOADING_EVENT_TARGET.addEventListener("renderShopAndMainPage",(e)=>{
             const loadingData = e.detail;
-            console.log("loadingHandler got mainPageRenderInfo: ", loadingData);
+            // console.log("loadingHandler got mainPageRenderInfo: ", loadingData);
 
             //1) 렌더링
             

@@ -71,7 +71,7 @@ const matchMaking_Method = ()=>{
             }; 
                 
         };
-        console.log("botsToAdd: ",botsToAdd,"botPartyMade: ",botPartyMade);
+        // console.log("botsToAdd: ",botsToAdd,"botPartyMade: ",botPartyMade);
         botPartyMade.forEach((botParty)=>{
             WAITING_PRISONERS.set(botParty.partyID,botParty);
         });
@@ -101,7 +101,7 @@ const matchMaking_Method = ()=>{
 
         // 복사본 게임룸 데이터에 prisoner 6명 배치
         GAME_ROOM.prisoners = partyOfSix;
-        console.log(GAME_ROOM);
+        // console.log(GAME_ROOM);
         
         // prisoner 6명을 대기자 큐에서 제거
         partyOfSix.forEach((party)=>{
@@ -127,12 +127,12 @@ const matchMaking_Method = ()=>{
     };
 
     const returnToWaitingQueue = (leftOverPrisoners)=>{ // 길이가 0~5인 array
-        console.log(leftOverPrisoners);
+        // console.log(leftOverPrisoners);
     };
 
     const sortParties = (waitingUsersMap)=>{
 
-        console.log("waiting Users are: ",waitingUsersMap);
+        // console.log("waiting Users are: ",waitingUsersMap);
         const MATCHMAKING_POOL = new Map([
             [1,[]],
             [2,[]],
@@ -153,10 +153,10 @@ const matchMaking_Method = ()=>{
 
         toMatch.forEach((party, partyID,allParties)=>{
 
-            console.log("party: ", party,"partyID: ", partyID);
+            // console.log("party: ", party,"partyID: ", partyID);
             
             if(party.size > 6 || party.size < 1){ // 파티 크기가 잘못된 경우
-                console.log(party.size, "something wrong - party larger than 6 or smaller than 1");
+                // console.log(party.size, "something wrong - party larger than 6 or smaller than 1");
             
             }else if(party.size === 6){ // 6인 파티의 경우
 

@@ -13,7 +13,7 @@ const MOCK_SERVER_EVENT_TARGET = G_EVENT_TARGETS.mockServerEventTarget;
 const QUEUE_EVNET_TARGET = OPERATION_EVENT_TARGETS.queueEventTarget;
 
 const MOCKWEB_STANDARD_TIME = new Date();
-console.log("MOCKWEB_STANDARD_TIME:",MOCKWEB_STANDARD_TIME);
+// console.log("MOCKWEB_STANDARD_TIME:",MOCKWEB_STANDARD_TIME);
 
 MOCK_WEB_EVENT_TARGET.addEventListener("tingSent",(e)=>{
     // (ting 4) 
@@ -41,7 +41,7 @@ MOCK_WEB_EVENT_TARGET.addEventListener("tingSent",(e)=>{
 
     // 4) 해당 포인트에 ting 이펙트 렌더링, ting 사운드 플레이
 
-    console.log("ting event listened,",ALL_ACTIVE_USERS);
+    // console.log("ting event listened,",ALL_ACTIVE_USERS);
     
 
 });
@@ -85,15 +85,15 @@ MOCK_WEB_EVENT_TARGET.addEventListener("sendInfoToServer",(e)=>{
 
 MOCK_WEB_EVENT_TARGET.addEventListener("resultReceived",()=>{
 
-    console.log("module connected!");
+    // console.log("module connected!");
 });
 
 LOADING_EVENT_TARGET.addEventListener("loadingDataReq",(e)=>{
-    console.log("mockWeb listens loadingDataReq:", e.detail);
+    // console.log("mockWeb listens loadingDataReq:", e.detail);
     
     ALL_ACTIVE_USERS.set(e.detail.prisonerID, e.detail);
     const prisonerMainPageLoadingInfo = DB_HANDLER.searchPrisonerInfoById(e.detail.prisonerID);
-    console.log("ALL_ACTIVE_USERS set loadingPrisoner: ",ALL_ACTIVE_USERS);
+    // console.log("ALL_ACTIVE_USERS set loadingPrisoner: ",ALL_ACTIVE_USERS);
     LOADING_EVENT_TARGET.dispatchEvent(new CustomEvent("loadingDataRes",{
         "isTrusted":true,
         "bubbles":false,
@@ -105,13 +105,13 @@ LOADING_EVENT_TARGET.addEventListener("loadingDataReq",(e)=>{
 // (큐 4) 클라이언트에서 사용자 데이터를 서버로 보내면 waitingList에 넣고 매치메이킹 함수 호출.
 QUEUE_EVNET_TARGET.addEventListener("newPlayerEnteredQueue",(e)=>{
 
-    console.log("new prisoner to append: ",e.detail);
+    // console.log("new prisoner to append: ",e.detail);
 
     // waitingUsers에 사용자 넣고 매치메이킹 진행.
     const GAMES_TO_RENDER = MATCHMAKING.gatherSix(MATCHMAKING.sortParties(MATCHMAKING.appendPrisoner(e.detail)));
 
     // GAMES_TO_RENDER는 유저에게 렌더링 정보를 보낼 때만 쓰인다.
-    console.log("GAMES_TO_RENDER: ",GAMES_TO_RENDER);
+    // console.log("GAMES_TO_RENDER: ",GAMES_TO_RENDER);
     // ## 길이가 긴 array가 나올 수 있다. lazy loading 같은 게 필요할 수도 있고, 아니면 아예 gameToRender도 Map으로 만들어서, mockWeb에서는 cron으로 N개씩만 뽑아서 매치매이킹 루프를 계속 돌리는 게 답일 수도 있겠네.
 
     // ## N초마다 매치메이킹을 진행하는 함수 작성 필요.
@@ -136,7 +136,7 @@ QUEUE_EVNET_TARGET.addEventListener("newPlayerEnteredQueue",(e)=>{
                 };
                 
                 // 클라이언트가 읽을 userState에 정보 작성.
-                console.log("client will GET: ", ALL_ACTIVE_USERS);
+                // console.log("client will GET: ", ALL_ACTIVE_USERS);
             });
             
         });
@@ -154,7 +154,7 @@ QUEUE_EVNET_TARGET.addEventListener("newPlayerEnteredQueue",(e)=>{
         
         // ting interval로 날려보기(테스트용)
         setInterval(()=>{
-            console.log("XXXX",ALL_ACTIVE_USERS.get(e.detail));
+            // console.log("XXXX",ALL_ACTIVE_USERS.get(e.detail));
             const allPrisoners = ALL_ACTIVE_USERS.get(e.detail).PRISONER_GAME_STATUS.prisoners;
             let randomNo = Math.floor(Math.random()*allPrisoners.length);
             let randomUserName = allPrisoners[randomNo].members[0]; // ## userName이 나와야 함.

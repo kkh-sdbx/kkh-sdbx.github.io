@@ -98,7 +98,7 @@ const renderGameMode = ()=>{
             }
          */
 
-        console.log("containerHeight: ",containerHeight,"containerWidth: ",containerWidth);
+        // console.log("containerHeight: ",containerHeight,"containerWidth: ",containerWidth);
 
         const pointContainer_R = containerHeight/10;
         const point_R = pointContainer_R * 0.8;
@@ -142,7 +142,7 @@ const renderGameMode = ()=>{
 
         }; 
 
-        console.log("HEX_COORDS: ",HEX_COORDS);
+        // console.log("HEX_COORDS: ",HEX_COORDS);
         
         G_pointContainers.forEach((pC)=>{
             pC.style.left = `${HEX_COORDS[pC.id].left}px`;
@@ -151,11 +151,11 @@ const renderGameMode = ()=>{
 
         });
 
-        console.log("tingIndicators: ",tingIndicators);
+        // console.log("tingIndicators: ",tingIndicators);
         tingIndicators.forEach((tI)=>{
             tI.style.width = `${point_R}px`;
             tI.style.height= `${point_R}px`;
-            console.log("point_R",point_R);
+            // console.log("point_R",point_R);
             tI.style.backgroundColor = "#008000";
 
         });
@@ -181,7 +181,7 @@ const renderGameMode = ()=>{
 
         // ## 툴팁-> window resize 시마다 크기 다시 조정해야 한다. 아니면...>
         // ## tooltip이 지금 display = "none"인데, 시스템이 game_skins.css를 읽어오고 있는 듯하다. 문제해결 필요. => game_skins를 일단 index.html에서 빼뒀다.
-        console.log(G_tooltip,hexagonNums);
+        // console.log(G_tooltip,hexagonNums);
         /**"tooltip":{
          *          "left: widthMargin+(1.5*pointContainer_R)",
          * 
@@ -194,7 +194,7 @@ const renderGameMode = ()=>{
          * }
         */
 
-        //## console.log()나오긴 하는데 위 계산이 전혀 적용이 안 된 것 같은데?
+        //## // console.log()나오긴 하는데 위 계산이 전혀 적용이 안 된 것 같은데?
         //G_tooltip.style.display = "block";
 
         G_tooltip.style.left = `${hexagonNums.widthMargin+(1.5*hexagonNums.pointContainer_R)}px`;
@@ -203,13 +203,14 @@ const renderGameMode = ()=>{
         G_tooltip.style.height = `${containerHeight-(4*hexagonNums.pointContainer_R)}px`;
 
    
-        console.log(
+        /* console.log(
             "left:",G_tooltip.style.left,
             "top:",G_tooltip.style.top,
             "width:",G_tooltip.style.width,
             "height:",G_tooltip.style.height
 
         );
+        */
 
     };
     /**point 클릭 시 target 포인트의 아이디 받아서 해당 포인트에 배치된 유저 정보를 툴팁에 업데이트하는 함수 
@@ -218,11 +219,11 @@ const renderGameMode = ()=>{
     */
     const updateTooltipContent = (targetPointData)=>{
 
-        console.log("targetPointData:",targetPointData);
+        // console.log("targetPointData:",targetPointData);
 
         if(!targetPointData){ // 
             G_tooltip.style.display = "none";
-            console.log("defense");
+            // console.log("defense");
             
         }else{
             G_tooltip.style.display = "flex";
@@ -274,7 +275,7 @@ const renderGameMode = ()=>{
         const G_CONTAINER_HEIGHT = parseInt(window.getComputedStyle(G_container).height.split("px")[0]);
         const G_CONTAINER_WIDTH = parseInt(window.getComputedStyle(G_container).width.split("px")[0]);
 
-        console.log("G_CONTAINER_HEIGHT: ",G_CONTAINER_HEIGHT,typeof(G_CONTAINER_HEIGHT),"G_CONTAINER_WIDTH: ",G_CONTAINER_WIDTH);
+        // console.log("G_CONTAINER_HEIGHT: ",G_CONTAINER_HEIGHT,typeof(G_CONTAINER_HEIGHT),"G_CONTAINER_WIDTH: ",G_CONTAINER_WIDTH);
 
         // 우선 육각형 좌표부터 계산
         const G_HEXAGON_NUMS = setHexagonCoords(G_CONTAINER_HEIGHT,G_CONTAINER_WIDTH);
@@ -305,12 +306,12 @@ const renderGameMode = ()=>{
     };
 
     const renderGameRoom = (gameRoomToRender)=>{
-        console.log("gameRenderer gets gameRoomToRender: ",gameRoomToRender);
+        // console.log("gameRenderer gets gameRoomToRender: ",gameRoomToRender);
 
         const myID = gameRoomToRender.myID;
         const myName = gameRoomToRender.myName;
         const pointsRenderData = gameRoomToRender.gameRoomData.pointsAllocated;
-        console.log(pointsRenderData);
+        // console.log(pointsRenderData);
         // 포인트에 배치된 대로 넣기.
         POINTS_TABLE.forEach((point,id)=>{
             if(pointsRenderData[id]){
@@ -334,11 +335,11 @@ const renderGameMode = ()=>{
         const soundClone = tingSound.cloneNode();
         soundClone.volume = 0.5;
         soundClone.play();
-        console.log("ting!",targetPointID);
+        // console.log("ting!",targetPointID);
 
         // (ting 1) tingIndicator 애니메이션.
         const targetIndicator = POINT_CONTAINERS_TABLE.get(`${targetPointID}_Container`).querySelector(".tingIndicator");
-        console.log(targetIndicator);  
+        // console.log(targetIndicator);  
 
         // 1. 이미 애니메이션 클래스가 있다면 제거 (연속 알림 대비)
         targetIndicator.classList.remove("ripple-active");
@@ -444,7 +445,7 @@ const renderGameMode = ()=>{
                         // 새 포인트 클릭한 경우
                         G_currentPoint = point;
                         G_currentPoint.classList.add('activated');
-                        console.log("new point clicked: ",G_currentPoint);
+                        // console.log("new point clicked: ",G_currentPoint);
                         result = {"target":e.target,"G_currentPoint":G_currentPoint.id};
 
                     }else{ // G_currentPoint가 존재하는 경우
@@ -454,14 +455,14 @@ const renderGameMode = ()=>{
                             const previous = G_currentPoint.id;
                             G_currentPoint = point;
                             G_currentPoint.classList.add('activated');
-                            console.log("point selection changed:",previous," to ",G_currentPoint.id);
+                            // console.log("point selection changed:",previous," to ",G_currentPoint.id);
                             result = {"target":e.target,"G_currentPoint":G_currentPoint.id};
                         }else{
                             // 같은 포인트 다시 클릭
                             const previous = G_currentPoint.id;
                             G_currentPoint.classList.remove('activated');
                             G_currentPoint = null;  
-                            console.log("point selection removed:",previous," to ",G_currentPoint);
+                            // console.log("point selection removed:",previous," to ",G_currentPoint);
                         };
 
                     };
@@ -541,7 +542,7 @@ const renderGameMode = ()=>{
     };
 
     const showWarning = (warningDetail)=>{
-        console.log(warningDetail); //detail:{"type":"doubleK","message":"You already used your kick Card!"}
+        // console.log(warningDetail); //detail:{"type":"doubleK","message":"You already used your kick Card!"}
 
         //warning table을 hashmap으로 만들어서 if문을 안 쓰게 해야 한다.
         if(warningDetail.type === "doubleK"){
@@ -561,14 +562,18 @@ const renderGameMode = ()=>{
         setControlInteractive();
         setFixPanel();
         setTingInteractive();
-    }
+    };
+
     const disableInteractives = ()=>{
         //그냥 위에 모달같은 창을 하나 덮어서 처리한다.
         G_screenBlocker.style.display = "block";
         G_container.inert = true;
-    }
+    };
 
+    const renderMatch = (matchData)=>{
+        console.log("matchData: ",matchData);
 
+    };
 
     const init = (eventTargets)=>{
         G_container = document.getElementById("G_container"); 
@@ -663,7 +668,7 @@ const renderGameMode = ()=>{
 
         G_donutSkin.addEventListener("click",()=>{
             G_isDonut = !G_isDonut;
-            console.log(`isDonut : ${G_isDonut}`);
+            // console.log(`isDonut : ${G_isDonut}`);
             if(G_isDonut){
                 G_points.forEach((point)=>{
                     point.className = "";  
@@ -701,6 +706,7 @@ const renderGameMode = ()=>{
         setTingInteractive,
         playTing,
         disableInteractives,
+        renderMatch,
         setInteractives,
         showWarning
     }

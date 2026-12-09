@@ -49,7 +49,7 @@ const createGAME = ()=>{
     };
 
     const init = ()=>{
-        console.log("gameHandler init");
+        // console.log("gameHandler init");
 
         // import해둔 모듈들 init()  
         VIEW.init(G_EVENT_TARGETS);
@@ -119,7 +119,7 @@ const createGAME = ()=>{
         });
 
         START_GAME_EVENT_TARGET.addEventListener("initiateGame",(e)=>{
-            console.log("gameHandler listens initiateGame Event: ",e.detail);
+            // console.log("gameHandler listens initiateGame Event: ",e.detail);
     
             // ## connection 정보 받아서, mockGameServer로 전달해야 한다.
             // 0) 제대로 된 게임룸이 맞는지 체크
@@ -163,6 +163,7 @@ const createGAME = ()=>{
         // 서버에서 보낸 setBoard 이벤트- 게임 시작을 알리는 이벤트다.
         MOCK_SERVER_EVENT_TARGET.addEventListener("setBoard",(e)=>{
             console.log("setBoard Event Listened!: ", e.detail);
+            VIEW.renderMatch(MODEL.updateMatchingStatus(e.detail));
         });
 
 

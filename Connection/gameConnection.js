@@ -22,9 +22,9 @@ const connectGlobalMode = ()=>{
 
     /**큐 진입 후 initiateGame 시에 클라이언트에 게임 데이터 세팅 */
     const setGameRoomData = (gameRoomData)=>{
-        console.log("gameRoomData received: ",gameRoomData);
+        // console.log("gameRoomData received: ",gameRoomData);
         const clientDB = JSON.parse(storage.getItem("mockPrisonerData"));
-        console.log(clientDB);
+        // console.log(clientDB);
         const myID = clientDB.prisonerID;
         const myName = clientDB.prisonerName;
 
@@ -79,7 +79,7 @@ const connectGlobalMode = ()=>{
             gameRoomToRender.reverseMap[`${gameRoomToRender.pointsAllocated[point].targetName}`] = `${point}`;
         });
 
-        console.log("gameRoomToRender: ",gameRoomToRender);
+        // console.log("gameRoomToRender: ",gameRoomToRender);
 
 
         clientDB["currentGameRoom"] = gameRoomToRender;
@@ -137,7 +137,7 @@ const connectGlobalMode = ()=>{
         
         // 받은 포인트ID 에 해당하는 게임룸 정보 리턴
         if(renderData.pointsAllocated){
-            console.log("gameConnection getPointData successful: ",renderData.pointsAllocated[pointID]);
+            // console.log("gameConnection getPointData successful: ",renderData.pointsAllocated[pointID]);
             return renderData.pointsAllocated[pointID];     
         }else{
             console.error("gameConnection getPointData failed: ",pointID);
@@ -178,7 +178,7 @@ const connectGlobalMode = ()=>{
     /**서버로 유저가 ting 했음을 전달함  */
     const sendTing = ()=>{
         const clientDB = JSON.parse(storage.getItem("mockPrisonerData"));
-        console.log(clientDB);
+        // console.log(clientDB);
         const myID = clientDB.prisonerID;
         // (ting 3) 이벤트로 서버에 전달.-gameHandler에서 보내는 건 좀 비효율적이어 보여서 여기서 보낸다
         MOCK_WEB_EVENT_TARGET.dispatchEvent(new CustomEvent("tingSent",{
@@ -235,7 +235,7 @@ const connectGlobalMode = ()=>{
 
         };
         
-        console.log("Ult: ",ultimatum);
+        // console.log("Ult: ",ultimatum);
 
         //# 문제는 여기, 이제 서버로 보내야 함.
         // mockServer로 일단 흉내만 내 볼 것인지, 아니면 실제 VM에 올릴 것인지?
@@ -276,6 +276,30 @@ const connectGlobalMode = ()=>{
         }));
 
     };
+
+    /*** 매칭 완료 이벤트를 듣고 게임룸 매칭 데이터를 로컬에 저장.  */ 
+    const updateMatchingStatus = (wholeGameRoom)=>{
+        const clientDB = JSON.parse(storage.getItem("mockPrisonerData"));
+        // console.log(clientDB);
+        console.log(wholeGameRoom.currentMatch); // [{from,to,type},{from, to type}]
+
+        /**
+         * clientDB.currentGameRoom.currentButton
+         * clientDB.currentGameRoom.currentSubButton
+         * 
+         * clientDB.currentGameRoom.myCurrentMatch
+         * 	"currentButton":null,
+	"currentSubButton":null,
+	"myCurrentMatch":null,"
+         */
+
+        // ## clientStorage에, 위의 여러 줄 주석으로 해 둔 정보들을 업데이트한다. 이후 렌더링 정보 - from포인트,to포인트,currentButton, currentSubButton-를 리턴해서 VIEW 가 UI 그릴 수 있도록 한다.
+        // ## currentMatch.forEach((matchResult)=>{if(matchResult.type = "")})..로 갈 건데, 그 전에 const matchTypeChecker = {"super","buttonMatch","subButtonMatch"}->사실 이건 서버에서 받아와야 하는데, 일단 gameConnection에 작성해두고 서버에서 받는 건 나중에 하자. 
+        // ## entryPoint: 일단const matchTypeChecker = {"super","buttonMatch","subButtonMatch"} 선언
+
+
+    };
+
     const init = (eventTarget)=>{
 
         // 지금은 localStorage를 쓰지만 모바일이든 PC버전이든 스토리지를 수정해야 한다.
@@ -329,6 +353,7 @@ const connectGlobalMode = ()=>{
         sendReady,
         handleFix,
         setPrisonerStorage,
+        updateMatchingStatus,
         sendTing,
         listenTing,
         sendUltimatumToServer,
