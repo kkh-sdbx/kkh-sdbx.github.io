@@ -34,6 +34,39 @@ const renderGameMode = ()=>{
         ["G_userPoint",null]
     ]);
 
+    let matchCoords = {
+        "from_G_point_1_to_G_point_2":{"left":0,"top":0},
+        "from_G_point_1_to_G_point_3":{"left":0,"top":0},
+        "from_G_point_1_to_G_point_4":{"left":0,"top":0},
+        "from_G_point_1_to_G_point_5":{"left":0,"top":0},
+        "from_G_point_1_to_G_userPoint":{"left":0,"top":0},
+        "from_G_point_2_to_G_point_1":{"left":0,"top":0},
+        "from_G_point_2_to_G_point_3":{"left":0,"top":0},
+        "from_G_point_2_to_G_point_4":{"left":0,"top":0},
+        "from_G_point_2_to_G_point_5":{"left":0,"top":0},
+        "from_G_point_2_to_G_userPoint":{"left":0,"top":0},
+        "from_G_point_3_to_G_point_1":{"left":0,"top":0},
+        "from_G_point_3_to_G_point_2":{"left":0,"top":0},
+        "from_G_point_3_to_G_point_4":{"left":0,"top":0},
+        "from_G_point_3_to_G_point_5":{"left":0,"top":0},
+        "from_G_point_3_to_G_userPoint":{"left":0,"top":0},
+        "from_G_point_4_to_G_point_1":{"left":0,"top":0},
+        "from_G_point_4_to_G_point_2":{"left":0,"top":0},
+        "from_G_point_4_to_G_point_3":{"left":0,"top":0},
+        "from_G_point_4_to_G_point_5":{"left":0,"top":0},
+        "from_G_point_4_to_G_userPoint":{"left":0,"top":0},
+        "from_G_point_5_to_G_point_1":{"left":0,"top":0},
+        "from_G_point_5_to_G_point_2":{"left":0,"top":0},
+        "from_G_point_5_to_G_point_3":{"left":0,"top":0},
+        "from_G_point_5_to_G_point_4":{"left":0,"top":0},
+        "from_G_point_5_to_G_userPoint":{"left":0,"top":0},
+        "from_G_userPoint_to_G_point_1":{"left":0,"top":0},
+        "from_G_userPoint_to_G_point_2":{"left":0,"top":0},
+        "from_G_userPoint_to_G_point_3":{"left":0,"top":0},
+        "from_G_userPoint_to_G_point_4":{"left":0,"top":0},
+        "from_G_userPoint_to_G_point_5":{"left":0,"top":0}
+    };
+
     let G_tooltip = null;
     let G_opntName  = null;
     let G_opntHP = null;
@@ -125,7 +158,6 @@ const renderGameMode = ()=>{
         
         // ## 모바일이든 어디든...기형적으로 좁거나 넓은 container 형태가 될 수 있다. 그것도 생각해야 함. 일단은 진행한다.
 
-        // ## 맨 위 점
         const HEX_COORDS = {
             // 최상단
             "G_point_1_Container":{"left":widthMargin+(ROOT_THREE*a)-(pointContainer_R/2),"top":-(pointContainer_R/2)+heightMargin},
@@ -160,6 +192,41 @@ const renderGameMode = ()=>{
 
         });
 
+        // matchCoords 세팅.
+
+        POINTS_TABLE.forEach((value,fromPoint,i)=>{
+            POINTS_TABLE.forEach((value,toPoint,j)=>{
+                if(fromPoint != toPoint){
+                    // left는 두 point의 left 값 중 작은 값(더 왼쪽에 있는 지점)
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].left = 
+                    Math.min(
+                        HEX_COORDS[`${fromPoint}_Container`].left, 
+                        HEX_COORDS[`${toPoint}_Container`].left
+                    ) + (pointContainer_R/2);
+                    
+                    // top은 두 point의 top 값 중 큰 값(더 위에 있는 지점)
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].top = 
+                    Math.max(
+                        HEX_COORDS[`${fromPoint}_Container`].top, 
+                        HEX_COORDS[`${toPoint}_Container`].top
+                    ) - (pointContainer_R/2);
+                };
+
+            });
+        });
+
+        console.log("matchCoords: ",matchCoords);
+        // ## entryPoint: 
+
+        /**
+         * ## 상->하, 좌->우, 하->상, 우-> 좌 , 30개 match를 4가지로 분류해야 한다? =>일단 blinking으로 렌더링한다. 서서히 나타나는 건 이후에.
+         * from1: 상하  
+         * from2: 1,3은 좌우, 4,5,user는 상하 
+         * from3: 1,2는 우좌, 4,5,user는 상하,
+         * from4: 1,2는 하상, 3,5,user는 좌우
+         * from5: 1,3은 하상, 2,4,user는 우좌
+         * fromUser: 하상
+         */
         
         // 화면 상 좌표와...계산된 css 스타일의 차이인 것 같다. getBoundingClientRect와 getComputedStyle()의 차이인 듯.
         // getBoundingClientRect를 모두  getComputedStyle()로 수정해 보고 렌더링하기.
@@ -588,7 +655,6 @@ const renderGameMode = ()=>{
             };
             // ## 이제 대각선 그리면 된다. 
             // ## 최상위 변수에 const matchCoords{"1_2":{"left":0,"top":0},"1_3"{"left":0,"top":0},...} 만들어 놓고 setHexagonCoords에서 값을 저장해 두도록 해야 한다. 그 다음 대각선 그릴 방법 찾기.
-            // ## entryPoint: const matchCoords = {}선언. 이후 콘솔에서 반복문으로 30개 집어넣는다  
         });
 
     };
