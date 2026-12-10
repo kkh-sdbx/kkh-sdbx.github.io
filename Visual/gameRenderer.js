@@ -210,16 +210,32 @@ const renderGameMode = ()=>{
                         HEX_COORDS[`${fromPoint}_Container`].top, 
                         HEX_COORDS[`${toPoint}_Container`].top
                     ) - (pointContainer_R/2);
+
+                    // width는 두 point left 값 차의 절대값
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].width = 
+                    Math.abs(
+                        HEX_COORDS[`${fromPoint}_Container`].left-
+                        HEX_COORDS[`${toPoint}_Container`].left
+                    );
+
+                    
+                    // height는 두 point top 값 차의 절대값
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].height = 
+                    Math.abs(
+                        HEX_COORDS[`${fromPoint}_Container`].top-
+                        HEX_COORDS[`${toPoint}_Container`].top
+                    );
+
                 };
 
             });
         });
 
         console.log("matchCoords: ",matchCoords);
-        // ## entryPoint: 
+        
 
         /**
-         * ## 상->하, 좌->우, 하->상, 우-> 좌 , 30개 match를 4가지로 분류해야 한다? =>일단 blinking으로 렌더링한다. 서서히 나타나는 건 이후에.
+         * ## 상->하, 좌->우, 하->상, 우-> 좌 , 30개 match를 4가지로 분류해야 한다
          * from1: 상하  
          * from2: 1,3은 좌우, 4,5,user는 상하 
          * from3: 1,2는 우좌, 4,5,user는 상하,
@@ -654,7 +670,8 @@ const renderGameMode = ()=>{
 
             };
             // ## 이제 대각선 그리면 된다. 
-            // ## 최상위 변수에 const matchCoords{"1_2":{"left":0,"top":0},"1_3"{"left":0,"top":0},...} 만들어 놓고 setHexagonCoords에서 값을 저장해 두도록 해야 한다. 그 다음 대각선 그릴 방법 찾기.
+            // ## setHexagonCoords에서 matchCoords{"1_2":{"left":0,"top":0},"1_3"{"left":0,"top":0},...} 값을 저장함.대각선 그릴 방법 찾기.
+            // ## entryPoint: console.log(matchCoords); 하고, 구글 ai모드 대화 기록에 피타고라스 정리와 역탄젠트로 좌표 받아서 선 그리는 drawLine 함수가 있다. 받아서 써 보기.
         });
 
     };
