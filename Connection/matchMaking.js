@@ -13,6 +13,7 @@ const matchMaking_Method = ()=>{
         const party = {
             "partyID":"", // ## 파티 아이디를 만드는 함수도 필요하다
             "leader":incomingPrisoner.prisonerID, // 여러 명이 동시에 큐 신청할 때 대비
+            "prisonerName":incomingPrisoner.prisonerName,
             "size":1,
             "members":[]
 
@@ -36,6 +37,7 @@ const matchMaking_Method = ()=>{
             
             party.partyID = `bot${i}_1`;
             party.leader = `bot${i}`;
+            party.prisonerName = `bot${i}`;
             party.members.push(`bot${i}`);           
             DB_HANDLER.writeNewPrisoner(`bot${i}`);
             WAITING_PRISONERS.set(party.partyID,party);

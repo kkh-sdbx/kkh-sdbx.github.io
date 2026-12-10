@@ -280,22 +280,64 @@ const connectGlobalMode = ()=>{
     /*** 매칭 완료 이벤트를 듣고 게임룸 매칭 데이터를 로컬에 저장.  */ 
     const updateMatchingStatus = (wholeGameRoom)=>{
         const clientDB = JSON.parse(storage.getItem("mockPrisonerData"));
+        const myID = clientDB.prisonerID;
+        const myName = clientDB.prisonerName;
         // console.log(clientDB);
-        console.log(wholeGameRoom.currentMatch); // [{from,to,type},{from, to type}]
+        console.log(wholeGameRoom); // [{from,to,type},{from, to type}]
+        // ## 사실 이건 서버에서 받아와야 하는데, 일단 gameConnection에 작성해두고 서버에서 받는 건 나중에 하자.
+        const matchTypeChecker = {
+            "super":true,
+            "buttonMatch":true,
+            "subButtonMatch":true
+        };
+
+        // 클라이언트 DB에 매치 결과 덮어쓰기
+        clientDB.currentGameRoom.currentMatch = wholeGameRoom.currentMatch;
+
+        wholeGameRoom.currentMatch.forEach((match)=>{
+            if(matchTypeChecker[match.type] === undefined){
+                console.error("wrong match data: ",match);
+                return;
+            };
+            
+            // 일단 나와 매치된 상대가 있는지 체크
+            // ## 같은 이름이 있는 경우는 어떻게 할지?
+            match.from === myName ? clientDB.currentGameRoom.myCurrentMatch = match.to : clientDB.currentGameRoom.myCurrentMatch = match.from; 
+            
+            if(match.type === "super"){
+                clientDB.currentGameRoom.currentButton = match["from"];
+                clientDB.currentGameRoom.currentSubButton = match["to"];
+
+            }else if(match.type === "buttonMatch"){
+                clientDB.currentGameRoom.currentButton = match["from"];
+                
+
+            }else if(match.type === "subButtonMatch"){
+                clientDB.currentGameRoom.currentSubButton = match["from"];
+
+            };
+
+        });
+
+        // 변경된 데이터 클라이언트 DB에 저장
+        storage.setItem("mockPrisonerData",JSON.stringify(clientDB));
+
+        const matchToRender = structuredClone(clientDB.currentGameRoom.currentMatch);
+        const reverseMap = structuredClone(clientDB.currentGameRoom.reverseMap);
+        return {matchToRender,reverseMap};
 
         /**
-         * clientDB.currentGameRoom.currentButton
-         * clientDB.currentGameRoom.currentSubButton
          * 
-         * clientDB.currentGameRoom.myCurrentMatch
+         * 
+         * 
          * 	"currentButton":null,
 	"currentSubButton":null,
 	"myCurrentMatch":null,"
          */
 
         // ## clientStorage에, 위의 여러 줄 주석으로 해 둔 정보들을 업데이트한다. 이후 렌더링 정보 - from포인트,to포인트,currentButton, currentSubButton-를 리턴해서 VIEW 가 UI 그릴 수 있도록 한다.
-        // ## currentMatch.forEach((matchResult)=>{if(matchResult.type = "")})..로 갈 건데, 그 전에 const matchTypeChecker = {"super","buttonMatch","subButtonMatch"}->사실 이건 서버에서 받아와야 하는데, 일단 gameConnection에 작성해두고 서버에서 받는 건 나중에 하자. 
-        // ## entryPoint: 일단const matchTypeChecker = {"super","buttonMatch","subButtonMatch"} 선언
+        // ## currentMatch.forEach((matchResult)=>{if(matchResult.type = "")})..로 갈 건데, 그 전에 const matchTypeChecker = {"super","buttonMatch","subButtonMatch"}-> 
+        
 
 
     };

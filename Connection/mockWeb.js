@@ -105,7 +105,7 @@ LOADING_EVENT_TARGET.addEventListener("loadingDataReq",(e)=>{
 // (큐 4) 클라이언트에서 사용자 데이터를 서버로 보내면 waitingList에 넣고 매치메이킹 함수 호출.
 QUEUE_EVNET_TARGET.addEventListener("newPlayerEnteredQueue",(e)=>{
 
-    // console.log("new prisoner to append: ",e.detail);
+    console.log("new prisoner to append: ",e.detail);
 
     // waitingUsers에 사용자 넣고 매치메이킹 진행.
     const GAMES_TO_RENDER = MATCHMAKING.gatherSix(MATCHMAKING.sortParties(MATCHMAKING.appendPrisoner(e.detail)));

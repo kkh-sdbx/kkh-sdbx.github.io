@@ -570,8 +570,26 @@ const renderGameMode = ()=>{
         G_container.inert = true;
     };
 
+    /***{matchToRender: [{from,to, type},{from,to type}],reverseMap:{"userName":"G_point_N",...}} 형태의 매칭 데이터 받아서 매치 결과 렌더링  */
     const renderMatch = (matchData)=>{
         console.log("matchData: ",matchData);
+        const matchToRender = matchData["matchToRender"];
+        const reverseMap = matchData["reverseMap"];
+        
+        // 타입 검증은 gameConnection.js에서 했으니 일단 믿고 렌더링 진행한다.
+        matchToRender.forEach((match)=>{
+
+            if(match.type === "super"){
+                console.log("from: ",reverseMap[match.from.prisonerName],", to: ",reverseMap[match.to.prisonerName]);
+
+            }else{
+                console.log("from: ",reverseMap[match.from.prisonerName],", to: ",reverseMap[match.to.prisonerName]);
+
+            };
+            // ## 이제 대각선 그리면 된다. 
+            // ## 최상위 변수에 const matchCoords{"1_2":{"left":0,"top":0},"1_3"{"left":0,"top":0},...} 만들어 놓고 setHexagonCoords에서 값을 저장해 두도록 해야 한다. 그 다음 대각선 그릴 방법 찾기.
+            // ## entryPoint: const matchCoords = {}선언. 이후 콘솔에서 반복문으로 30개 집어넣는다  
+        });
 
     };
 

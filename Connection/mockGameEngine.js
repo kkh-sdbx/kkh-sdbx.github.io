@@ -78,25 +78,20 @@ class matching_PHASE{
             
                 randomNum = Math.floor(Math.random()*gameRoom.prisoners.length);
                 console.log("randomNum: ",randomNum);
-                const checker = {
-                    buttonMatchNum:true,
-                    subButtonNum:true,
-                    currentButtonNum:true
-                };
-                if(randomNum !== subButtonNum){
-                    
-                    if(!checker[randomNum]){// 서브버튼의 매치가 버튼, 버튼매치,서브버튼매치가 아닌 경우
-                        subButtonMatchNum = randomNum
-                        const subButtonMatch = {
-                            "from":subButtonPrisoner,
-                            "to":gameRoom.prisoners[subButtonMatchNum],
-                            "type":"subButtonMatch"
-                        };
 
-                        gameRoom.currentMatch.push(subButtonMatch);
-                        break;
+                if(randomNum !== subButtonNum && 
+                    randomNum !== buttonMatchNum && 
+                    randomNum !== currentButtonNum){
+                        // 서브버튼의 매치가 버튼, 버튼매치,서브버튼매치가 아닌 경우
+                    subButtonMatchNum = randomNum
+                    const subButtonMatch = {
+                        "from":subButtonPrisoner,
+                        "to":gameRoom.prisoners[subButtonMatchNum],
+                        "type":"subButtonMatch"
+                    };
 
-                    }
+                    gameRoom.currentMatch.push(subButtonMatch);
+                    break;
                     
                 };
                 
