@@ -217,7 +217,6 @@ const renderGameMode = ()=>{
                         HEX_COORDS[`${fromPoint}_Container`].left-
                         HEX_COORDS[`${toPoint}_Container`].left
                     );
-
                     
                     // height는 두 point top 값 차의 절대값
                     matchCoords[`from_${fromPoint}_to_${toPoint}`].height = 
@@ -225,6 +224,21 @@ const renderGameMode = ()=>{
                         HEX_COORDS[`${fromPoint}_Container`].top-
                         HEX_COORDS[`${toPoint}_Container`].top
                     );
+
+                    /**역탄젠트 함수를 쓰기 위한 좌표 설정 */
+                                       
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].from = 
+                    {
+                        "left":HEX_COORDS[`${fromPoint}_Container`].left + (pointContainer_R/2),
+                        "top":HEX_COORDS[`${fromPoint}_Container`].top + (pointContainer_R/2),
+                    };
+
+                    matchCoords[`from_${fromPoint}_to_${toPoint}`].to = 
+                    {
+                        "left":HEX_COORDS[`${toPoint}_Container`].left + (pointContainer_R/2),
+                        "top":HEX_COORDS[`${toPoint}_Container`].top + (pointContainer_R/2),
+                    };
+                   
 
                 };
 
@@ -658,20 +672,54 @@ const renderGameMode = ()=>{
         console.log("matchData: ",matchData);
         const matchToRender = matchData["matchToRender"];
         const reverseMap = matchData["reverseMap"];
+
+        /**google ai mode가 작성한 좌표값으로 선 긋기 함수. */
+        function drawLineInDiv(container, x1, y1, x2, y2, color = 'black', thickness = 2) {
+            // 1. 두 점 사이의 거리(선 길이) 계산
+            const length = Math.hypot(x2 - x1, y2 - y1);
+            
+            // 2. 두 점 사이의 각도(도 단위) 계산
+            const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+
+            // 3. 선 요소 생성 및 스타일 적용
+            const line = document.createElement('div');
+            Object.assign(line.style, {
+            position: 'absolute',
+            left: `${x1}px`,
+            top: `${y1}px`,
+            width: `${length}px`,
+            height: `${thickness}px`,
+            backgroundColor: color,
+            transformOrigin: '0 50%', // 선의 왼쪽 세로 중앙을 회전축으로 고정
+            transform: `translateY(-50%) rotate(${angle}deg)`, // 두께만큼 위로 보정 후 회전
+            pointerEvents: 'none' // 선이 마우스 클릭을 가로채지 않도록 설정
+            });
+
+            container.appendChild(line);
+            // line.classList.add("matchLine");
+            return line;
+        };
         
         // 타입 검증은 gameConnection.js에서 했으니 일단 믿고 렌더링 진행한다.
         matchToRender.forEach((match)=>{
-
+            // from_G_point_1_to_G_point_2
             if(match.type === "super"){
                 console.log("from: ",reverseMap[match.from.prisonerName],", to: ",reverseMap[match.to.prisonerName]);
+                const lineName = `from_${reverseMap[match.from.prisonerName]}_to_${reverseMap[match.to.prisonerName]}`;
+                drawLineInDiv(G_container,matchCoords[`${lineName}`].from.left,matchCoords[`${lineName}`].from.top,matchCoords[`${lineName}`].to.left,matchCoords[`${lineName}`].to.top,"purple",3);
 
             }else{
                 console.log("from: ",reverseMap[match.from.prisonerName],", to: ",reverseMap[match.to.prisonerName]);
+                const lineName = `from_${reverseMap[match.from.prisonerName]}_to_${reverseMap[match.to.prisonerName]}`;
+                drawLineInDiv(G_container,matchCoords[`${lineName}`].from.left,matchCoords[`${lineName}`].from.top,matchCoords[`${lineName}`].to.left,matchCoords[`${lineName}`].to.top,"crimson",3);
 
             };
+            console.log("matchCoords: ",matchCoords);
             // ## 이제 대각선 그리면 된다. 
             // ## setHexagonCoords에서 matchCoords{"1_2":{"left":0,"top":0},"1_3"{"left":0,"top":0},...} 값을 저장함.대각선 그릴 방법 찾기.
-            // ## entryPoint: console.log(matchCoords); 하고, 구글 ai모드 대화 기록에 피타고라스 정리와 역탄젠트로 좌표 받아서 선 그리는 drawLine 함수가 있다. 받아서 써 보기.
+            // ## 구글 ai모드 대화 기록에 피타고라스 정리와 역탄젠트로 좌표 받아서 선 그리는 drawLine 함수가 있다. 받아서 써 봤다.
+            // ## super, buttonMatch, subButtonMatch별로 색깔이 달라야 한다. 일단, 생성된 div element에 class = "matchLine"넣고 classList로 super/buttonMatch/subButtonMatch 각각 넣은 후 css 관리한다.
+            // ## entryPoint: 699번 줄의 line.classList.add("matchLine") 주석 해제하기. inspect 해서 제대로 들어갔는지 확인한다.
         });
 
     };
